@@ -71,9 +71,38 @@ app-erros:empty { display: none; }
 .barra-linha .valor { text-align: right; color: var(--texto-secundario); }
 .sem-dados { color: var(--texto-secundario); font-size: 14px; padding: 12px 0; }
 
+/* Tela Ações necessárias */
+.contagem { font-size: 14px; color: var(--texto-secundario); }
+.cartao-compacto { padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.cartao-tabela { padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+.legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tabela-topo, .tabela-rodape { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+.botao-filtro { height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: none; border-radius: 4px; font: 500 14px Onest, system-ui, sans-serif; color: var(--tinta); background: #fff; box-shadow: inset 0 0 0 1px var(--linha); cursor: pointer; }
+.botao-filtro.ativo { background: var(--azul-acao); color: #fff; box-shadow: none; }
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; min-width: 860px; border-collapse: collapse; }
+thead tr { background: var(--fundo-zebra); height: 56px; text-align: left; }
+th { padding: 0 12px; font-size: 14px; font-weight: 600; }
+th:first-child { border-radius: 8px 0 0 0; }
+th:last-child { border-radius: 0 8px 0 0; }
+tbody tr { box-shadow: inset 0 -1px 0 var(--linha); }
+td { padding: 12px; vertical-align: top; font-size: 14px; }
+.direita { text-align: right; }
+.forte { font-weight: 500; }
+.detalhe-cargo { display: block; font-size: 12px; color: var(--texto-secundario); }
+.texto-perigo { color: var(--perigo); }
+.vazio { text-align: center; color: var(--texto-secundario); padding: 24px; }
+.tags-coluna { flex-direction: column; }
+.lista-acoes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.link-acao { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.paginacao { display: flex; gap: 4px; }
+.pagina { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 4px; font: 400 14px Onest, system-ui, sans-serif; color: var(--tinta); background: #fff; box-shadow: inset 0 0 0 1px var(--linha); cursor: pointer; }
+.pagina.ativo { background: var(--azul-acao); color: #fff; box-shadow: none; }
+
 @media (max-width: 640px) {
   .conteudo { padding: 12px 16px 24px; }
-  .cartao-secao { padding: 16px; }
+  .cartao-secao, .cartao-tabela { padding: 16px; }
   .barra-linha { grid-template-columns: 110px minmax(0, 1fr) 40px; }
   .duas-colunas { grid-template-columns: 1fr; }
 }

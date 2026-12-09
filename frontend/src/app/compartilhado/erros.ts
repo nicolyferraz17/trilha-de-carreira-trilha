@@ -6,7 +6,7 @@ import { Component, input } from '@angular/core';
   template: `
     @if (erros().length > 0) {
       <div class="alerta alerta-erro" role="alert">
-        Não foi possível carregar os indicadores:
+        {{ titulo() }}
         <ul>
           @for (e of erros(); track $index) {
             <li>{{ e }}</li>
@@ -18,4 +18,5 @@ import { Component, input } from '@angular/core';
 })
 export class Erros {
   readonly erros = input<string[]>([]);
+  readonly titulo = input('Não foi possível carregar os indicadores:');
 }

@@ -10,6 +10,12 @@ export const rotasIndicadores: Routes = [
     title: 'Indicadores · Trilhas de carreira',
     loadComponent: () => import('./paginas/indicadores').then((m) => m.IndicadoresPagina),
   },
+  {
+    // Aberta pelo card "Ações necessárias" do painel.
+    path: 'indicadores/acoes-necessarias',
+    title: 'Ações necessárias · Trilhas de carreira',
+    loadComponent: () => import('./paginas/acoes-necessarias').then((m) => m.AcoesNecessariasPagina),
+  },
 ];
 
 export const routes: Routes = [

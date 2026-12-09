@@ -1,3 +1,4 @@
+using TrilhasCarreira.Dominio.Regras;
 using TrilhasCarreira.Web.Autenticacao;
 using TrilhasCarreira.Web.Servicos;
 
@@ -14,6 +15,11 @@ public static class Endpoints
         var api = app.MapGroup("/api").RequireAuthorization(Perfis.RhAdmin);
 
         api.MapGet("/indicadores", async (IndicadoresService s, CancellationToken ct) => Results.Ok(await s.MontarAsync(ct)));
+
+        // Tela "Ações necessárias", aberta pelo card do painel: ?tag=SemTrilha|CadastroIncompleto|Desatualizado&pagina=1
+        api.MapGet("/indicadores/acoes-necessarias", async (TagAcao? tag, int? pagina, int? itensPorPagina,
+                IndicadoresService s, CancellationToken ct) =>
+            Results.Ok(await s.ListarAcoesAsync(tag, Math.Max(1, pagina ?? 1), Math.Clamp(itensPorPagina ?? 10, 1, 100), ct)));
 
         return app;
     }

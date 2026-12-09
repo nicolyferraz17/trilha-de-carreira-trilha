@@ -57,6 +57,9 @@ jobs:
             echo "::error title=API de Indicadores respondeu $code::${erro:-sem log de erro; veja o passo completo}"
             exit 1
           fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:5080/api/indicadores/acoes-necessarias?tag=SemTrilha")
+          echo "$code /api/indicadores/acoes-necessarias"
+          test "$code" = "200"
 
   frontend:
     runs-on: ubuntu-latest

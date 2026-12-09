@@ -1,13 +1,13 @@
 # Trilhas de carreira — módulo de Indicadores (perfil RH)
 
-Somente a tela **Indicadores** e o código que a alimenta, para ser integrada a outro repositório (que tem o menu, o layout e as demais telas).
+O módulo de **Indicadores** (o painel e a tela de **Ações necessárias**) e o código que o alimenta, para ser integrado a outro repositório (que tem o menu, o layout e as demais telas).
 
-- **Back-end**: ASP.NET Core 8, só API (`GET /api/indicadores`), banco PostgreSQL (EF Core 8, somente leitura) ou em memória.
-- **Front-end**: Angular 22, uma tela (`/indicadores`).
+- **Back-end**: ASP.NET Core 8, só API (`GET /api/indicadores` e `GET /api/indicadores/acoes-necessarias`), banco PostgreSQL (EF Core 8, somente leitura) ou em memória.
+- **Front-end**: Angular 22, duas telas (`/indicadores` e `/indicadores/acoes-necessarias`).
 
 O painel mostra: trilhas cadastradas, cargos sem trilha, cargos cadastrados, resumo de ações necessárias (por tag), colaboradores por trilha e por cargo, top 10 cargos mais vistos e mais favoritados.
 
-Os cards da tela continuam com links para `/trilhas`, `/cargos`, `/indicadores/cargos-sem-trilha` e `/acoes-necessarias`: essas rotas devem existir no repositório principal.
+O card **Ações necessárias** abre a tela `/indicadores/acoes-necessarias`: os cargos com pendências, filtro por tag, paginação e, para cada cargo, o que o RH precisa fazer (vincular a uma trilha, completar os campos que faltam ou revisar a ficha). Os demais cards e o link "Revisar cargo" apontam para `/trilhas`, `/cargos`, `/cargos/{id}` e `/indicadores/cargos-sem-trilha`: essas rotas devem existir no repositório principal.
 
 ## Como rodar
 
@@ -37,7 +37,8 @@ src/
 database/                                  Scripts SQL de estrutura e carga inicial (banco compartilhado)
 frontend/src/
   app/paginas/indicadores.ts               A tela de Indicadores
-  app/api/                                 modelos.ts (tipos) e api.service.ts (GET /api/indicadores)
+  app/paginas/acoes-necessarias.ts         A tela de Ações necessárias (aberta pelo card)
+  app/api/                                 modelos.ts (tipos) e api.service.ts (chamadas à API)
   app/compartilhado/                       cabeçalho da tela, lista de erros e formatação
   app/app.routes.ts                        exporta `rotasIndicadores` para o repositório principal
   styles.css                               estilos da tela (padrão Sally)
@@ -45,9 +46,9 @@ frontend/src/
 
 ## Como integrar ao repositório principal
 
-1. Copie `frontend/src/app/paginas/indicadores.ts`, `frontend/src/app/api/` e `frontend/src/app/compartilhado/` para o projeto Angular de lá.
+1. Copie `frontend/src/app/paginas/indicadores.ts`, `frontend/src/app/paginas/acoes-necessarias.ts`, `frontend/src/app/api/` e `frontend/src/app/compartilhado/` para o projeto Angular de lá.
 2. Inclua `rotasIndicadores` (de `app.routes.ts`) nas rotas do repositório principal, ou crie a rota apontando para `IndicadoresPagina`.
-3. Leve as regras de `styles.css` da seção "Painel de Indicadores" e as variáveis de `:root` (as de `body`, `a` e `.conteudo` já devem existir no layout de lá).
+3. Leve as regras de `styles.css` das seções "Painel de Indicadores" e "Tela Ações necessárias" e as variáveis de `:root` (as de `body`, `a` e `.conteudo` já devem existir no layout de lá).
 4. A API continua neste projeto .NET; o front-end chama `/api/indicadores` no mesmo domínio.
 
 ## Regras dos indicadores
